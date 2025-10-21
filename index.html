@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker - Personal Finance Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="description" content="Track income and expenses to manage personal finances with offline support">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header with Theme Toggle -->
+        <header class="header">
+            <div class="header__content">
+                <h1 class="header__title">Budget Tracker</h1>
+                <div class="header__controls">
+                    <button class="theme-toggle" aria-label="Toggle dark/light theme" title="Switch Theme">
+                        <svg class="icon__feathericons theme-toggle__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Balance Overview -->
+            <section class="balance">
+                <div class="balance__content">
+                    <div class="balance__card">
+                        <h2 class="balance__title">Current Balance</h2>
+                        <div class="balance__amount" id="currentBalance">₹0.00</div>
+                        <div class="balance__breakdown">
+                            <div class="balance__item balance__item--income">
+                                <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                                    <polyline points="5,12 12,5 19,12"></polyline>
+                                </svg>
+                                <span>Income: <span id="totalIncome">₹0.00</span></span>
+                            </div>
+                            <div class="balance__item balance__item--expense">
+                                <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19,12 12,19 5,12"></polyline>
+                                </svg>
+                                <span>Expenses: <span id="totalExpenses">₹0.00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Add Transaction -->
+            <section class="quick-add">
+                <div class="quick-add__content">
+                    <h3 class="quick-add__title">Add Transaction</h3>
+                    <form class="quick-add__form" id="transactionForm" aria-label="Add new transaction">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transactionType" class="form-label">Type</label>
+                                <select id="transactionType" class="form-input" required>
+                                    <option value="">Select Type</option>
+                                    <option value="income">Income</option>
+                                    <option value="expense">Expense</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transactionAmount" class="form-label">Amount</label>
+                                <input type="number" id="transactionAmount" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transactionCategory" class="form-label">Category</label>
+                                <select id="transactionCategory" class="form-input" required>
+                                    <option value="">Select Category</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transactionDate" class="form-label">Date</label>
+                                <input type="date" id="transactionDate" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionDescription" class="form-label">Description</label>
+                            <input type="text" id="transactionDescription" class="form-input" placeholder="Transaction description">
+                        </div>
+                        <button type="submit" class="btn btn--primary">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Transaction
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Faceted Navigation -->
+            <section class="filters">
+                <div class="filters__content">
+                    <h3 class="filters__title">Filter Transactions</h3>
+                    <div class="filters__controls">
+                        <div class="filter-group">
+                            <label for="filterType" class="filter-label">Type</label>
+                            <select id="filterType" class="filter-input">
+                                <option value="">All Types</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterCategory" class="filter-label">Category</label>
+                            <select id="filterCategory" class="filter-input">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterPeriod" class="filter-label">Period</label>
+                            <select id="filterPeriod" class="filter-input">
+                                <option value="">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                        <button class="btn btn--secondary" id="clearFilters">
+                            <svg class="icon__feathericons" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transaction Grid -->
+            <section class="transactions">
+                <div class="transactions__content">
+                    <div class="transactions__header">
+                        <h3 class="transactions__title">Recent Transactions</h3>
+                        <div class="transactions__count" id="transactionCount">0 transactions</div>
+                    </div>
+                    <div class="transaction-grid" id="transactionGrid">
+                        <!-- Transaction cards will be rendered here -->
+                    </div>
+                    <div class="empty-state" id="emptyState" style="display: none;">
+                        <svg class="icon__feathericons empty-state__icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <h3 class="empty-state__title">No transactions found</h3>
+                        <p class="empty-state__text">Add your first transaction to get started with budget tracking.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loadingIndicator" style="display: none;">
+            <div class="loading__spinner"></div>
+            <div class="loading__text">Processing...</div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="toast" id="toast" style="display: none;">
+            <div class="toast__content">
+                <svg class="icon__feathericons toast__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="20,6 9,17 4,12"></polyline>
+                </svg>
+                <span class="toast__message">Transaction added successfully!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
